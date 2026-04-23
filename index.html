@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Kehadiran - PKPD Pasir Mas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="form-card">
+            <div class="card-header">
+                <div class="logo-placeholder">
+                    <i class="fa-solid fa-tooth"></i>
+                </div>
+                <h2>PEJABAT KESIHATAN PERGIGIAN<br>DAERAH PASIR MAS</h2>
+            </div>
+            
+            <form id="kehadiranForm" onsubmit="handleSubmit(event)">
+                
+                <div class="form-group program-group">
+                    <label for="program">PILIH PROGRAM <span class="required">*</span></label>
+                    <div class="select-with-button">
+                        <div class="select-wrapper">
+                            <select id="program" name="program" required>
+                                <option value="" disabled selected>-- Sila Pilih --</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-icon"></i>
+                        </div>
+                        <button type="button" class="btn-refresh" onclick="refreshProgram()">
+                            <i class="fa-solid fa-arrows-rotate"></i> REFRESH
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nama">NAMA PENUH <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <input type="text" id="nama" name="nama" placeholder="HURUF BESAR" required oninput="this.value = this.value.toUpperCase()">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="jawatan">JAWATAN <span class="required">*</span></label>
+                    <div class="select-wrapper">
+                        <select id="jawatan" name="jawatan" required>
+                            <option value="" disabled selected>-- PILIH JAWATAN --</option>
+                            <option value="PEGAWAI PERGIGIAN DAERAH">PEGAWAI PERGIGIAN DAERAH</option>
+                            <option value="PAKAR PERGIGIAN ORTODONTIK">PAKAR PERGIGIAN ORTODONTIK</option>
+                            <option value="PAKAR PERGIGIAN RESTORATIF">PAKAR PERGIGIAN RESTORATIF</option>
+                            <option value="PAKAR PERGIGIAN PERIODONTIK">PAKAR PERGIGIAN PERIODONTIK</option>
+                            <option value="PEGAWAI PERGIGIAN">PEGAWAI PERGIGIAN</option>
+                            <option value="JURUTEKNOLOGI PERGIGIAN">JURUTEKNOLOGI PERGIGIAN</option>
+                            <option value="JURUTERAPI PERGIGIAN">JURUTERAPI PERGIGIAN</option>
+                            <option value="PEMBANTU PEMBEDAHAN PERGIGIAN">PEMBANTU PEMBEDAHAN PERGIGIAN</option>
+                            <option value="PEMBANTU TADBIR">PEMBANTU TADBIR</option>
+                            <option value="PEMBANTU PERAWATAN KESIHATAN">PEMBANTU PERAWATAN KESIHATAN</option>
+                            <option value="PEMANDU KENDERAAN">PEMANDU KENDERAAN</option>
+                            <option value="PEMBANTU OPERASI">PEMBANTU OPERASI</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="gred">GRED <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <input type="text" id="gred" name="gred" placeholder="CONTOH: UG9" required oninput="this.value = this.value.toUpperCase()">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tempat">TEMPAT BERTUGAS <span class="required">*</span></label>
+                    <div class="select-wrapper">
+                        <select id="tempat" name="tempat" required>
+                            <option value="" disabled selected>-- PILIH TEMPAT --</option>
+                            <option value="PKPD PASIR MAS">PKPD PASIR MAS</option>
+                            <option value="KP PASIR MAS">KP PASIR MAS</option>
+                            <option value="KP DI KK MERANTI">KP DI KK MERANTI</option>
+                            <option value="KP DI KK RANTAU PANJANG">KP DI KK RANTAU PANJANG</option>
+                            <option value="KP DI KK PASIR MAS">KP DI KK PASIR MAS</option>
+                            <option value="KP DI KK TENDONG">KP DI KK TENDONG</option>
+                            <option value="KP DI KK CHEKOK">KP DI KK CHEKOK</option>
+                            <option value="KP DI KK KANGKONG">KP DI KK KANGKONG</option>
+                            <option value="KP DI KK TO'UBAN">KP DI KK TO'UBAN</option>
+                            <option value="UNIT PERIODONTIK, KP PASIR MAS">UNIT PERIODONTIK, KP PASIR MAS</option>
+                            <option value="UNIT ORTODONTIK, KP MERANTI">UNIT ORTODONTIK, KP MERANTI</option>
+                            <option value="UNIT RESTORATIF, KP RANTAU PANJANG">UNIT RESTORATIF, KP RANTAU PANJANG</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="emel">ALAMAT EMEL <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <input type="email" id="emel" name="emel" placeholder="contoh: nama@moh.gov.my" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sesi">JENIS SESI <span class="required">*</span></label>
+                    <div class="select-wrapper">
+                        <select id="sesi" name="sesi" required>
+                            <option value="" disabled selected>-- PILIH JENIS SESI --</option>
+                            <option value="Atas Talian">Atas Talian</option>
+                            <option value="Bersemuka">Bersemuka</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    HANTAR KEHADIRAN
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
